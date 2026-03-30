@@ -1,6 +1,6 @@
 import "dotenv/config";
 import express from "express";
-import path from "path";
+import cookieParser from "cookie-parser";
 import { sequelize } from "./config/sequelize.js";
 import rutasAuth from "./routes/auth.routes.js";
 import rutasUsuario from "./routes/usuario.routes.js";
@@ -9,6 +9,7 @@ const PORT = process.env.PORT;
 const app = express();
 
 app.use(express.json());
+app.use(cookieParser());
 app.use(rutasAuth);
 app.use(rutasUsuario);
 app.use(express.static("public"));

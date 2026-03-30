@@ -54,7 +54,15 @@ export const login = async (req, res) => {
 
     const token = jwt.sign(payload, SECRET, { expiresIn: "1h" });
 
-    return res.json({ token });
+    // return res.json({ token });
+    res
+      .cookie("token", token, {
+        httpOnly: true,
+        secure: false, // true en producción (https)
+        sameSite: "strict",
+        maxAge: 60 * 60 * 1000, // 1 hora
+      })
+      .json({ mensaje: "Login exitoso" });
   } catch (error) {
     res.status(500).json({ error: "Error del servidor" });
   }
