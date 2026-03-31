@@ -3,12 +3,13 @@ import jwt from "jsonwebtoken";
 const SECRET = process.env.SECRET;
 
 export function verificarToken(req, res, next) {
-  // const authHeader = req.headers.authorization;
+  //const authHeader = req.headers.authorization;
 
   // if (!authHeader || !authHeader.startsWith("Bearer ")) {
   //   return res.status(403).json({ error: "Token requerido" });
   // }
   // const token = authHeader.split(" ")[1];
+
   const token = req.cookies.token;
   if (!token) {
     return res.status(403).json({ error: "No autorizado" });

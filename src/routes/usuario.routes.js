@@ -4,6 +4,6 @@ import { verificarToken } from "../middlewares/verificarToken.js";
 
 const router = Router();
 
-// router.get("/perfil", verificarToken, perfilUsuario);
+router.get("/perfil", verificarToken, perfilUsuario);
 
 export default router;

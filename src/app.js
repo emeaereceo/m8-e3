@@ -10,9 +10,16 @@ const app = express();
 
 app.use(express.json());
 app.use(cookieParser());
+
+app.use(express.static("public"));
+
 app.use(rutasAuth);
 app.use(rutasUsuario);
-app.use(express.static("public"));
+
+app.use((req, res) => {
+  console.log(`Ruta no encontrada: ${req.method} ${req.url}`);
+  res.status(404).send("Lo siento, no encuentro esa página o recurso.");
+});
 
 async function main() {
   try {
