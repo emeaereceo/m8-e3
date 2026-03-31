@@ -24,13 +24,11 @@ if (registerForm) {
       const toastElement = document.getElementById("liveToast");
       const toast = new bootstrap.Toast(toastElement);
       toast.show();
-      // alert("¡Registro exitoso! Ahora puedes iniciar sesión.");
+
       setTimeout(() => {
         window.location.href = "/login.html";
       }, 2500);
     } else {
-      // Opción B: Mostrar el error que viene del backend
-      // (Ej: "El usuario ya existe en sistema")
       alert(data.error || "Hubo un problema con el registro");
     }
   });
@@ -72,7 +70,7 @@ document.getElementById("loginForm")?.addEventListener("submit", async (e) => {
 async function cargarPerfil() {
   try {
     const res = await fetch("/perfil", {
-      credentials: "include", // Importante para enviar la cookie
+      credentials: "include",
     });
 
     if (!res.ok) {
@@ -81,25 +79,20 @@ async function cargarPerfil() {
     }
 
     const data = await res.json();
-    // Suponiendo que tu backend devuelve: { usuario: { id, username, email, createdAt } }
     const user = data.usuario;
 
-    // 1. Rellenar los campos de texto
     document.getElementById("name").textContent = user.username || "Usuario";
     document.getElementById("email").textContent = user.email || "Sin email";
     document.getElementById("userId").textContent = user.id || "-";
 
-    // 2. Formatear la fecha si existe
     if (user.createdAt) {
       const fecha = new Date(user.createdAt).toLocaleDateString();
       document.getElementById("createdAt").textContent = fecha;
     }
 
-    // 3. Extra: Poner la inicial en el avatar
     const inicial = user.username ? user.username.charAt(0).toUpperCase() : "U";
     document.getElementById("avatar").textContent = inicial;
 
-    // Mostrar el cuerpo si lo tenías oculto por CSS
     document.body.style.visibility = "visible";
   } catch (error) {
     console.error("Error al cargar perfil:", error);
@@ -112,7 +105,7 @@ if (window.location.pathname.includes("perfil")) {
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", cargarPerfil);
   } else {
-    cargarPerfil(); // Si el DOM ya está listo, ejecútalo ya
+    cargarPerfil();
   }
 }
 /* =========================

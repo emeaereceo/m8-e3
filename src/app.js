@@ -16,6 +16,7 @@ app.use(express.static("public"));
 app.use(rutasAuth);
 app.use(rutasUsuario);
 
+// Solo en caso de que no visite la url correcta
 app.use((req, res) => {
   console.log(`Ruta no encontrada: ${req.method} ${req.url}`);
   res.status(404).send("Lo siento, no encuentro esa página o recurso.");
